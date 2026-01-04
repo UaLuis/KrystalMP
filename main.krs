@@ -1,0 +1,12 @@
+[main]
+#fun = 'print'
+#print = 20
+
+#fun = 'max'
+#max1 = 10000
+#max2 = 1000
+
+#fun = 'min'
+#min1 = 10
+#min2 = 6
+
