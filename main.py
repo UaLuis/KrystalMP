@@ -1,7 +1,6 @@
 import toml
+import makeBinar
 
-with open('main.krs', 'r') as f:
-    code = toml.load(f)
 
 def read_code(file):
     fun = file['main']['fun']
@@ -17,5 +16,22 @@ def run_code(fun, file):
     elif fun == 'min':
         print(min(file['main']['min1'], file['main']['min2']))
 
+def cli():
+    cli = str(input("> "))
 
-run_code(read_code(code), code)
+    if cli == "help":
+        print("Command: run, make")
+
+    elif cli == "run":
+        with open('main.krs', 'r') as file:
+            code = toml.load(file)
+
+        fun = read_code(code)
+        run_code(fun, code)
+
+    elif cli == "make":
+        makeBinar.make()
+        print("Name of file: test")
+
+if __name__ == "__main__":
+    cli()
